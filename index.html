@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflex — A desktop assistant for Linux</title>
+<meta name="description" content="Ask Reflex about the window in front of you or give it a task. A desktop assistant in development for Ubuntu.">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#0a0d12;color:#f3f6fa;font:16px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1180px,90%);margin:auto}
+header,nav,footer,.row,.actions{display:flex;align-items:center;gap:24px;justify-content:space-between}
+header{height:88px;border-bottom:1px solid #ffffff1c}
+a{color:inherit;text-decoration:none}
+nav,footer{color:#bac1cd;font-size:14px}
+a:hover,summary:hover{color:#baff79}
+.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:650;letter-spacing:-1px}
+.orb{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid #baff79;border-radius:50%;background:#101416;box-shadow:0 0 20px #baff791c}
+.orb:before{content:"";width:36%;aspect-ratio:1;background:#baff79;border-radius:50%}
+.hero{display:grid;grid-template-columns: .95fr 1.1fr;align-items:center;gap:5%;padding:88px 0 100px}
+.tag{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1.8px;color:#baff79}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(52px,5.8vw,86px);line-height:1.02;letter-spacing:-.069em;font-weight:570;margin:24px 0}
+p{color:#acb6c5;max-width:58ch}
+.intro{font-size:19px;max-width:410px}
+.actions{justify-content:flex-start;margin-top:34px;font-weight:550;font-size:15px}
+.primary{padding:14px 21px;border-radius:28px;background:#baff79;color:#11180a}
+.primary:hover{background:#dcffbd;color:#11180a}
+.demo{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:32px 6%;background:radial-gradient(ellipse at 85% 10%,#9697ff 0%,#4754c8 30%,#202981 62%,#141943);box-shadow:inset 0 0 0 1px #ffffff25}
+.demo:before,.demo:after{content:"";position:absolute;z-index:-1;inset:35% -40% -82% -70%;border-radius:50%;background:linear-gradient(175deg,#92a9ff,#4754cb 16%,#192272 48%);transform:rotate(-24deg);box-shadow:0 -2px 40px #afbaff80}
+.demo:after{inset:53% -60% -85% -20%;background:linear-gradient(175deg,#5b6bde,#171e62 35%)}
+.dock{margin:0 auto 32px;display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;padding:10px 20px 10px 12px;border-radius:40px;background:#10131af7;box-shadow:0 9px 30px #0507275c;font-size:14px}
+.dock .orb{width:23px;height:23px;flex-shrink:0}
+.window{position:relative;background:#f5f6fb;color:#141622;padding:22px;border-radius:15px;box-shadow:0 24px 58px #03062855}
+.bar{display:flex;gap:5px;margin-bottom:26px}
+.bar i{height:8px;width:8px;border-radius:50%;background:#c2c6d3}
+.window strong{font-size:19px;letter-spacing:-.6px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 7px}
+.swatches button{border:none;cursor:pointer;background:transparent;color:#3b4054;padding:0;font:500 13px system-ui}
+.swatches span{display:block;height:clamp(80px,9vw,124px);background:var(--color);border-radius:9px;margin-bottom:9px}
+.swatches button[aria-pressed=true] span{outline:2px solid #151a25;outline-offset:2px}
+#pointer{position:absolute;left:50%;bottom:29%;transition:left .55s ease;filter:drop-shadow(0 3px 4px #0005);pointer-events:none}
+.caption{margin-top:34px;color:white;text-align:center;font-size:13px}
+section:not(.hero){padding:64px 0;border-top:1px solid #ffffff20}
+h2{font-size:clamp(32px,4vw,54px);font-weight:550;letter-spacing:-.055em;line-height:1.12;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+h3{font-size:21px;font-weight:550;letter-spacing:-.55px;margin-bottom:8px}
+.price{font-size:32px;letter-spacing:-1px}
+.price small{font-size:15px;color:#acb6c5;letter-spacing:0}
+.row{align-items:start;flex-wrap:wrap}
+.row article{flex:1;min-width:230px}
+.row p{margin-top:10px}
+details{padding:19px 0;border-top:1px solid #ffffff20}
+summary{cursor:pointer;font-size:18px}
+details p{margin-top:10px;max-width:80ch}
+footer{padding:32px 0 48px;border-top:1px solid #ffffff20;flex-wrap:wrap}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr;gap:36px}.hero{padding:50px 0}header{height:72px}nav{gap:14px}nav a:first-child{display:none}.intro{font-size:17px}.demo{padding:22px 5%}.window{padding:15px}.dock{font-size:12px;margin-bottom:22px}.caption{margin-top:22px}.actions{gap:16px}section:not(.hero){padding:44px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pointer{transition:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#"><span class="orb"></span>Reflex</a><nav><a href="#features">How it works</a><a href="#plans">Pricing</a><a href="#privacy">Privacy</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<div class="tag">Ubuntu desktop · In development</div>
+<h1>Ask your<br>desktop.</h1>
+<p class="intro">Describe what you want to do. Reflex looks at the window in front of you and uses your mouse and keyboard to help you do it.</p>
+<div class="actions"><a class="primary" href="#features">How it works ↓</a><a href="#plans">See pricing ↗</a></div>
+</div>
+<div class="demo" aria-label="Interactive illustration of Reflex selecting a color">
+<div class="dock"><span class="orb"></span><span id="request" aria-live="polite">Select the purple option for me</span></div>
+<div class="window">
+<div class="bar"><i></i><i></i><i></i></div>
+<strong>Choose a colour</strong>
+<div class="swatches">
+<button style="--color:#2969de" data-name="blue" aria-pressed="false"><span></span>Ocean</button>
+<button style="--color:#a348d8" data-name="purple" aria-pressed="true"><span></span>Orchid</button>
+<button style="--color:#f7b330" data-name="yellow" aria-pressed="false"><span></span>Sunshine</button>
+</div>
+<svg id="pointer" width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><path d="M3 3L30 23H18L24 35L17 38L11 25L3 33Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="#12151c"/></svg>
+</div>
+<div class="caption">Interactive preview · Try another colour</div>
+</div>
+</section>
+<section id="features"><h2>From a request to a click</h2>
+<div class="grid">
+<article><h3>Start at the orb</h3><p>Click the small circle at the top of your display. Type a request or dictate it and check the transcript.</p></article>
+<article><h3>Use what’s on screen</h3><p>Ask “Which button opens settings?” or “Select the purple option.” Reflex can read labels and recognise visual cues.</p></article>
+<article><h3>Review the action</h3><p>Check a proposed click before it runs, or allow automatic clicks for a task. Click the orb during execution to interrupt it.</p></article>
+</div></section>
+<section id="plans"><h2>Planned subscriptions</h2>
+<div class="row"><article><h3>Reflex Pro</h3><div class="price">₹499 <small>/ month</small></div><p>Planned price for the desktop app. Any third-party AI subscriptions are separate.</p></article>
+<article><h3>Reflex Premium</h3><div class="price">Coming soon</div><p>Features and pricing will be announced before launch.</p></article></div></section>
+<section id="privacy"><h2>Privacy and access</h2>
+<details open><summary>What can Reflex see?</summary><p>The current Linux prototype processes screenshots of your primary display locally. These can include private windows and notifications. Voice input uses your microphone when you choose Speak. Press Escape in the command panel to stop capture.</p></details>
+<details><summary>Does this website access my desktop?</summary><p>The colour preview runs entirely in this page. It has no desktop or microphone access. The site uses no analytics or sign-up forms. GitHub Pages hosts the site and may log connection information.</p></details>
+<details><summary>Terms of use</summary><p>This page previews a product in development. Features and prices may change. The preview is illustrative and creates no subscription. Use desktop automation only on systems you have permission to control and review sensitive actions carefully.</p></details>
+</section>
+</main>
+<footer><span>Reflex · Built by Abhijeet Sharma</span><a href="https://github.com/Slyder7634/reflex-site/issues">Contact via GitHub Issues ↗</a></footer>
+<script>
+const options = document.querySelectorAll('.swatches button');
+options.forEach(button => button.addEventListener('click', () => {
+  options.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+  document.getElementById('request').textContent = 'Select the ' + button.dataset.name + ' option for me';
+  document.getElementById('pointer').style.left = (button.offsetLeft + button.offsetWidth / 2) + 'px';
+}));
+</script>
+</body>
+</html>
